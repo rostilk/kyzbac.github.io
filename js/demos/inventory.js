@@ -107,9 +107,9 @@ export function mount(stage, { has3D }) {
   function takeFlatPictures() {
     for (const id in ITEMS) {
       const canvas = document.createElement("canvas");
-      canvas.width = canvas.height = 64;
+      canvas.width = canvas.height = 96;
       const blocks = ITEMS[id].blocks.map(([x, y, z, w, h, d, color]) => [x - w / 2, y, z - d / 2, w, h, d, color]);
-      window.Iso.draw(canvas, blocks, { unit: 24, originY: 0.82 });
+      window.Iso.draw(canvas, blocks);
       pictures[id] = canvas;
     }
   }
