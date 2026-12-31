@@ -3,101 +3,122 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a0c0f">
-  <meta name="description" content="Roblox Luau development services and project pricing by Kyzbac.">
-  <meta property="og:title" content="Pricing — Kyzbac Roblox Luau Developer">
-  <meta property="og:description" content="Scope-based pricing for Roblox gameplay systems, tools, and custom development.">
-  <meta property="og:type" content="website">
-  <title>Pricing — Kyzbac | Roblox Luau Developer</title>
+  <title>Pricing - Kyzbac | Roblox Luau Developer</title>
+  <meta name="description" content="Roblox Luau development services and project pricing by Kyzbac. Features and fixes, custom systems, Studio tools and ongoing work.">
+  <meta name="theme-color" content="#a9d8f7">
+  <link rel="canonical" href="https://rostilk.github.io/kyzbac.github.io/pricing.html">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
   <link rel="shortcut icon" href="./favicon.ico">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="canonical" href="https://rostilk.github.io/kyzbac.github.io/pricing.html">
-  <link rel="stylesheet" href="site-enhancements.css">
-  <link rel="stylesheet" href="site-interactions.css">
-  <script src="site-config.js" defer></script>
-  <script src="reviews-config.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="pricing-config.js" defer></script>
-  <script src="reviews.js" defer></script>
-  <script src="pricing.js" defer></script>
-  <script src="site-interactions.js" defer></script>
+  <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kyzbac">
+  <meta property="og:title" content="Pricing - Kyzbac, Roblox Luau Developer">
+  <meta property="og:description" content="Scope-based pricing for Roblox gameplay systems, tools and custom development.">
   <meta property="og:url" content="https://rostilk.github.io/kyzbac.github.io/pricing.html">
   <meta property="og:image" content="https://rostilk.github.io/kyzbac.github.io/og-preview.png">
   <meta property="og:image:secure_url" content="https://rostilk.github.io/kyzbac.github.io/og-preview.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Kyzbac — Roblox Luau developer portfolio">
+  <meta property="og:image:alt" content="Kyzbac, Roblox Luau developer. A blocky game world cut open to show the systems underneath.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pricing — Kyzbac Roblox Luau Developer">
-  <meta name="twitter:description" content="Scope-based pricing for Roblox gameplay systems, tools, and custom development.">
+  <meta name="twitter:title" content="Pricing - Kyzbac, Roblox Luau Developer">
+  <meta name="twitter:description" content="Scope-based pricing for Roblox gameplay systems, tools and custom development.">
   <meta name="twitter:image" content="https://rostilk.github.io/kyzbac.github.io/og-preview.png">
+  <link rel="preload" href="./fonts/anybody-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/site.css">
+  <noscript><style>.needs-js, .iso { display: none !important; }</style></noscript>
+  <script src="./site-config.js" defer></script>
+  <script src="./pricing-config.js" defer></script>
+  <script src="./reviews-config.js" defer></script>
+  <script src="./js/site.js" defer></script>
+  <script src="./js/iso.js" defer></script>
+  <script src="./js/pricing.js" defer></script>
+  <script src="./js/reviews.js" defer></script>
 </head>
 <body class="pricing-page">
-  <div class="site-noise" aria-hidden="true"></div>
-  <div class="page-grid" aria-hidden="true"></div>
-
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="top">
-    <a class="brand" href="./index.html#top" aria-label="Kyzbac home">
-      <span class="brand-mark">KZ<span>.</span></span>
-      <span class="brand-name">KYZBA<span>C</span></span>
-    </a>
-    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
-    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
-      <a href="./index.html#work">Work <span>01</span></a>
-      <a href="./index.html#about">About <span>02</span></a>
-      <a href="./index.html#stack">Stack <span>03</span></a>
-      <a href="./index.html#reviews">Reviews <span>04</span></a>
-      <a href="./pricing.html" aria-current="page">Pricing <span>05</span></a>
-    </nav>
-    <a class="header-cta" href="#pricing-contact">Let's talk <span aria-hidden="true">↗</span></a>
+    <div class="header-slab">
+      <a class="brand" href="./index.html" aria-label="Kyzbac, home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#111c33"/><path fill="#ffcb2e" d="M9 8h6v24H9zM15 17h5v6h-5zM20 13h5v5h-5zM20 22h5v5h-5zM25 8h6v6h-6zM25 26h6v6h-6z"/></svg>
+        <span>Kyzbac</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a href="./index.html#work">Work</a>
+          <a href="./index.html#about">About</a>
+          <a href="./index.html#stack">Stack</a>
+          <a href="./index.html#reviews">Reviews</a>
+          <a href="./pricing.html" aria-current="page">Pricing</a>
+          <a class="nav-contact" href="#pricing-contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
-  <main class="section-wrap">
-    <section class="pricing-hero">
-      <div class="eyebrow"><span class="eyebrow-dot"></span> SERVICES / PROJECT PRICING</div>
-      <h1>Clear scope.<br><span>Thoughtful delivery.</span></h1>
-      <p class="pricing-hero-copy">Every Roblox project has a different codebase, feature set, and level of complexity. Choose the type of work you need, then get a quote based on the actual scope — not an arbitrary one-size-fits-all price.</p>
-      <div class="pricing-note">NO SURPRISE ADD-ONS · SCOPE AGREED BEFORE WORK BEGINS</div>
-    </section>
-
-    <section aria-label="Development services and pricing">
-      <div class="pricing-grid" id="pricing-grid">
-        <div class="projects-loading">Loading services<span>...</span></div>
+  <main id="main">
+    <section class="pricing-hero" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <h1 id="pricing-title">Pricing that starts with the scope.</h1>
+        <p>Every Roblox project has a different codebase, feature set and level of complexity. Pick the type of work you need, then get a quote based on the actual scope.</p>
       </div>
     </section>
 
-    <section class="pricing-process" aria-labelledby="pricing-process-title">
-      <div class="pricing-process-header">
+    <section class="price-section" aria-label="Services and prices">
+      <div class="wrap">
+        <ul class="price-list needs-js" id="pricing-grid"></ul>
+        <noscript>
+          <ul class="price-list">
+            <li><h2>Feature or fix, $15+</h2><p>A focused task inside an existing Roblox experience.</p></li>
+            <li><h2>Custom System, $50+</h2><p>A complete gameplay or player-facing system built around your project.</p></li>
+            <li><h2>Tools and ongoing work, $20+</h2><p>Developer tools, Studio plugins, or continued development support.</p></li>
+          </ul>
+        </noscript>
+        <p class="price-note">Scope is agreed before work begins. No surprise add-ons.</p>
+      </div>
+    </section>
+
+    <section class="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <h2 id="process-title">From brief to build.</h2>
+        <ol class="process-steps">
+          <li><canvas class="iso" data-iso="brief" width="300" height="220" aria-hidden="true"></canvas><h3>Define the scope</h3><p>Share the feature, existing architecture, references, and any technical constraints or deadline.</p></li>
+          <li><canvas class="iso" data-iso="quote" width="300" height="220" aria-hidden="true"></canvas><h3>Agree on delivery</h3><p>You get a quote with the planned work, expected handoff, and any milestones, before I start.</p></li>
+          <li><canvas class="iso" data-iso="build" width="300" height="220" aria-hidden="true"></canvas><h3>Build and hand off</h3><p>Development follows the agreed scope. Testing and delivery details are confirmed up front.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="pricing-contact" id="pricing-contact" aria-labelledby="pricing-contact-title">
+      <div class="wrap">
         <div>
-          <div class="eyebrow section-eyebrow">THE WORKFLOW</div>
-          <h2 id="pricing-process-title">From brief to <span>build.</span></h2>
+          <h2 id="pricing-contact-title">Have a project in mind?</h2>
+          <p>Send a short description of what you need. We can clarify the scope before deciding on an approach or price.</p>
+          <p class="pricing-score" id="review-score" hidden><span class="stars" id="rating-stars" role="img"></span> <a href="./index.html#reviews"><span id="rating-average"></span> from <span id="rating-count"></span></a></p>
         </div>
-        <p class="section-intro">A straightforward process designed to keep expectations and deliverables clear.</p>
-      </div>
-      <div class="pricing-process-grid">
-        <article class="pricing-step"><span>01 / BRIEF</span><h3>Define the scope</h3><p>Share the feature, existing architecture, references, and any technical constraints or deadline.</p></article>
-        <article class="pricing-step"><span>02 / QUOTE</span><h3>Agree on delivery</h3><p>Receive a quote with the planned work, expected handoff, and any milestones agreed before implementation.</p></article>
-        <article class="pricing-step"><span>03 / BUILD</span><h3>Implement and hand off</h3><p>Development follows the agreed scope, with testing and delivery details confirmed up front.</p></article>
+        <a class="btn" id="pricing-contact-link" href="https://discord.com/users/1043522088574656562" target="_blank" rel="noopener noreferrer">Discuss your project</a>
       </div>
     </section>
-
-    <section class="pricing-contact" id="pricing-contact">
-      <div><h2>Have a project in mind?</h2><p>Send a short description of what you need. We can clarify the scope before deciding on an approach or price.</p></div>
-      <a class="button button-primary" id="pricing-contact-link" href="./index.html#contact">Discuss your project <span aria-hidden="true">↗</span></a>
-    </section>
-
-    <footer class="pricing-footer">
-      <span>© <span id="current-year"></span> KYZBAC / ROBLOX LUAU DEVELOPMENT</span>
-      <span><a href="./index.html">HOME</a> · <a href="./index.html#reviews">CLIENT REVIEWS</a> · <a href="./index.html#contact">CONTACT</a></span>
-    </footer>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <a class="brand" href="./index.html" aria-label="Kyzbac, home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#111c33"/><path fill="#ffcb2e" d="M9 8h6v24H9zM15 17h5v6h-5zM20 13h5v5h-5zM20 22h5v5h-5zM25 8h6v6h-6zM25 26h6v6h-6z"/></svg>
+        <span>Kyzbac</span>
+      </a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="./index.html#work">Work</a>
+        <a href="./pricing.html">Pricing</a>
+        <a href="./index.html#reviews">Reviews</a>
+        <a href="./index.html#contact">Contact</a>
+        <a href="#top">Back to top</a>
+      </nav>
+      <button class="motion-toggle" type="button" data-motion-toggle hidden>Pause motion</button>
+      <p class="copyright">© <span data-year>2026</span> Kyzbac. Roblox Luau development.</p>
+    </div>
+  </footer>
 </body>
 </html>

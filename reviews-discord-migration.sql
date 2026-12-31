@@ -1,7 +1,3 @@
--- Kyzbac Discord-linked reviews migration.
--- Run AFTER the original reviews-schema.sql has created public.portfolio_reviews.
--- This migration preserves existing reviews and requires Discord OAuth for new ones.
-
 alter table public.portfolio_reviews
   add column if not exists user_id uuid references auth.users(id) on delete set null,
   add column if not exists discord_user_id text,
@@ -14,8 +10,6 @@ create index if not exists portfolio_reviews_discord_user_id_idx
   on public.portfolio_reviews (discord_user_id)
   where discord_user_id is not null;
 
--- Do not trust browser-supplied names, IDs, or avatar URLs.
--- The trigger reads the Discord identity stored by Supabase Auth for auth.uid().
 create or replace function public.attach_discord_review_identity()
 returns trigger
 language plpgsql
@@ -57,7 +51,6 @@ begin
   v_identity_data := coalesce(v_identity_data, '{}'::jsonb);
   v_user_metadata := coalesce(v_user_metadata, '{}'::jsonb);
 
-  -- Supabase may place Discord avatar fields on identity_data OR user_metadata.
   v_avatar_hash := nullif(coalesce(
     v_identity_data ->> 'avatar',
     v_user_metadata ->> 'avatar',
@@ -110,7 +103,6 @@ begin
     );
   end if;
 
-  -- All new reviews remain pending, regardless of the submitted payload.
   new.status := 'pending';
   return new;
 end;
@@ -125,7 +117,6 @@ for each row execute function public.attach_discord_review_identity();
 
 alter table public.portfolio_reviews enable row level security;
 
--- Keep the public feed read-only and limited to approved reviews.
 drop policy if exists "Public can read approved reviews" on public.portfolio_reviews;
 create policy "Public can read approved reviews"
   on public.portfolio_reviews
@@ -133,7 +124,6 @@ create policy "Public can read approved reviews"
   to anon, authenticated
   using (status = 'approved');
 
--- Remove the previous anonymous insert policy and require an authenticated user.
 drop policy if exists "Visitors can submit pending reviews" on public.portfolio_reviews;
 drop policy if exists "Authenticated users can submit pending reviews" on public.portfolio_reviews;
 create policy "Authenticated users can submit pending reviews"
@@ -146,9 +136,6 @@ revoke all on table public.portfolio_reviews from anon, authenticated;
 grant select on table public.portfolio_reviews to anon, authenticated;
 grant insert on table public.portfolio_reviews to authenticated;
 
-
--- Repair existing review rows using the same trusted Discord metadata sources.
--- This preserves review content and status; it only refreshes identity presentation fields.
 with discord_profiles as (
   select
     discord_identity.user_id,
@@ -204,6 +191,3 @@ where review.id = profile_data.id
     or profile_data.avatar_url like 'https://cdn.discordapp.com/avatars/%'
     or profile_data.avatar_url like 'https://cdn.discordapp.com/embed/avatars/%'
   );
-
--- No public UPDATE or DELETE policy is created. Approve/reject reviews from
--- Supabase Table Editor; the browser cannot approve its own submission.

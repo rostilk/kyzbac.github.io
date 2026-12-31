@@ -1,4 +1,3 @@
-
 window.PRICING_CONFIG = {
   currency: "USD",
   packages: [

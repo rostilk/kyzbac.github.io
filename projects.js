@@ -10,7 +10,9 @@ window.PORTFOLIO_PROJECTS = [
     contribution: "Plugin architecture, autocomplete logic, path resolution, module discovery, and interface implementation.",
     tags: ["Luau", "Studio Plugin", "Autocomplete", "Developer Tools"],
     preview: { type: "video", url: "https://streamable.com/yl2iyd" },
-    projectUrl: "https://create.roblox.com/store/asset/99045076619029/QuickComplete-TestRelease-version-06?viewFromStudio=true&keyword=&searchId=a9359455-afa9-4cc8-91c5-3af1c62aa2e3"
+    projectUrl: "https://create.roblox.com/store/asset/99045076619029/QuickComplete-TestRelease-version-06?viewFromStudio=true&keyword=&searchId=a9359455-afa9-4cc8-91c5-3af1c62aa2e3",
+    color: "#ffcb2e",
+    demo: "quickcomplete"
   },
   {
     id: "combat-framework",
@@ -19,11 +21,13 @@ window.PORTFOLIO_PROJECTS = [
     subtitle: "Gameplay mechanics",
     category: "gameplay",
     featured: false,
-    description: "A modular foundation for responsive combat mechanics. The project is a place to demonstrate attack flow, ability logic, hit detection, state handling, and the feedback that makes combat feel consistent.",
+    description: "A modular foundation for responsive combat mechanics. It covers attack flow, ability logic, hit detection, state handling, and the feedback that makes combat feel consistent.",
     contribution: "Combat logic, reusable modules, ability flow, and gameplay integration.",
     tags: ["Combat", "Gameplay", "Modular Design", "Luau"],
     preview: { type: "video", url: "https://streamable.com/w8iw1w" },
-    projectUrl: ""
+    projectUrl: "",
+    color: "#ff7a5c",
+    demo: "combat"
   },
   {
     id: "dungeon-generator",
@@ -32,11 +36,13 @@ window.PORTFOLIO_PROJECTS = [
     subtitle: "Procedural generation",
     category: "systems",
     featured: false,
-    description: "A room-based dungeon generation system that places connected rooms and hallways while validating spatial fit and connection points. A good showcase for procedural placement, constraints, and generation edge cases.",
+    description: "A room-based dungeon generation system that places connected rooms and hallways while validating spatial fit and connection points.",
     contribution: "Room placement logic, connection validation, distance selection, and generation flow.",
     tags: ["Procedural Generation", "Geometry", "World Building", "Luau"],
     preview: { type: "image", url: "" },
-    projectUrl: ""
+    projectUrl: "",
+    color: "#176b78",
+    demo: "dungeon"
   },
   {
     id: "smart-npc",
@@ -45,11 +51,13 @@ window.PORTFOLIO_PROJECTS = [
     subtitle: "AI & behavior",
     category: "gameplay",
     featured: false,
-    description: "An NPC behavior system built to organize decision-making, movement, and reactions into understandable parts. Use this preview slot to show behavior states, navigation, or an in-game demonstration.",
+    description: "An NPC behavior system built to organize decision-making, movement, and reactions into understandable parts.",
     contribution: "NPC behavior, state logic, movement handling, and system structure.",
     tags: ["NPC AI", "Pathfinding", "State Logic", "Luau"],
     preview: { type: "video", url: "" },
-    projectUrl: ""
+    projectUrl: "",
+    color: "#86cf6a",
+    demo: "npc"
   },
   {
     id: "character-customizer",
@@ -62,7 +70,9 @@ window.PORTFOLIO_PROJECTS = [
     contribution: "Customization logic, slot flow, appearance handling, viewport behavior, and data integration.",
     tags: ["UI", "Player Data", "ViewportFrame", "Customization"],
     preview: { type: "video", url: "https://streamable.com/q3lzik" },
-    projectUrl: ""
+    projectUrl: "",
+    color: "#ffb3c7",
+    demo: "customizer"
   },
   {
     id: "inventory-hotbar",
@@ -75,6 +85,8 @@ window.PORTFOLIO_PROJECTS = [
     contribution: "Inventory behavior, hotbar interactions, UI scripting, and system integration.",
     tags: ["Inventory", "Hotbar", "UI Scripting", "Luau"],
     preview: { type: "image", url: "" },
-    projectUrl: ""
+    projectUrl: "",
+    color: "#5b93ff",
+    demo: "inventory"
   }
 ];
