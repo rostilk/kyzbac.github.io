@@ -199,7 +199,7 @@
     media.replaceChildren();
     const embed = hasVideo(project) ? streamableEmbed(project.preview.url) : null;
     if (embed) {
-      media.append(el("iframe", { src: embed, title: `${project.title} video`, allow: "autoplay; fullscreen; picture-in-picture", allowFullscreen: true, referrerPolicy: "strict-origin-when-cross-origin" }));
+      media.append(el("iframe", { src: embed, title: `${project.title} video`, allow: "autoplay; fullscreen; picture-in-picture", referrerPolicy: "strict-origin-when-cross-origin" }));
     } else if (hasPreview(project) && project.preview.type === "image") {
       media.append(el("img", { src: project.preview.url, alt: `${project.title} preview` }));
     }
