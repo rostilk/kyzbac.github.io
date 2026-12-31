@@ -467,6 +467,11 @@ img, canvas, svg { display: block; }
   .process-steps { grid-template-columns: 1fr; gap: 30px; }
 }
 
+@media (max-width: 760px) {
+  .hero-copy { padding-bottom: 176px; }
+  .hero-bar { justify-content: center; }
+  .hero-bar > p { display: none; }
+}
 @media (max-width: 600px) {
   .hero-copy { gap: 16px; padding: 92px 0 176px; }
   .hero-copy .btn { flex: 1 1 auto; }

@@ -6,8 +6,10 @@ import { buildRoom, ROOM_HEIGHT, ROOM_DEPTH } from "./hero-rooms.js";
 
 const EARTH = ["#1c2747", "#202c50", "#182241", "#243158"];
 const GRASS = ["#5fc24f", "#57b848", "#67ca57"];
+const EYE_HEIGHT = 3.2;
+const eyeDistance = (layout) => Math.max(17, layout.width * 1.25);
 
-export function mountHero({ host, ground, rooms, onReady }) {
+export function mountHero({ host, copy, ground, rooms, onReady }) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera();
   camera.matrixAutoUpdate = true;
@@ -25,7 +27,15 @@ export function mountHero({ host, ground, rooms, onReady }) {
     const top = ground.getBoundingClientRect().top - box.top;
     const first = rooms[0].element.getBoundingClientRect();
     const unit = first.height / ROOM_HEIGHT;
+    const middle = box.left + box.width / 2;
+    const words = document.createRange();
+    words.selectNodeContents(copy.querySelector("h1"));
+    const title = words.getBoundingClientRect();
+    const lastButton = copy.querySelector(".actions").lastElementChild.getBoundingClientRect();
     return {
+      phone: matchMedia("(max-width: 760px)").matches,
+      title: { right: (title.right - middle) / unit, top: (box.top + top - title.top) / unit, bottom: (box.top + top - title.bottom) / unit },
+      buttonsRight: (lastButton.right - middle) / unit,
       unit,
       width: box.width / unit,
       up: top / unit,
@@ -55,7 +65,7 @@ export function mountHero({ host, ground, rooms, onReady }) {
     cam.top = 9;
     cam.bottom = -layout.down - 2;
     cam.updateProjectionMatrix();
-    eye.z = Math.max(17, layout.width * 1.25);
+    eye.z = eyeDistance(layout);
   }
 
   function frameCamera() {
@@ -77,7 +87,7 @@ export function mountHero({ host, ground, rooms, onReady }) {
       const live = motion.on;
       const scrolled = clamp(scrollY / Math.max(1, host.clientHeight), 0, 1);
       const goalX = live ? pointer.x * layout.width * 0.2 : 0;
-      const goalY = live ? lerp(3.2, -layout.down * 1.5, scrolled) - pointer.y * 1.8 : 2.6;
+      const goalY = live ? lerp(EYE_HEIGHT, -layout.down * 1.5, scrolled) - pointer.y * 1.8 : 2.6;
       eye.x = live ? damp(eye.x, goalX, 5, dt) : goalX;
       eye.y = live ? damp(eye.y, goalY, 7, dt) : goalY;
       covered = live ? damp(covered, coverGoal, 3.2, dt) : coverGoal;
@@ -247,7 +257,7 @@ function buildFacade(layout, rng) {
 
 function buildLevel(layout) {
   const group = new THREE.Group();
-  const narrow = layout.width * layout.unit < 720;
+  const narrow = layout.phone;
   const scale = (narrow ? 23 : clamp((layout.width * layout.unit) / 46, 24, 40)) / layout.unit;
   const reach = layout.width / 2 / scale;
   group.scale.setScalar(scale);
@@ -267,12 +277,13 @@ function buildLevel(layout) {
   const pads = [];
   if (!narrow) {
     const colors = ["#ffcb2e", "#ff7257", "#2f62f0", "#ffb3c7", "#18a999"];
-    for (let i = 0; i < 5; i++) {
-      const x = towerX - 13.4 + i * 2.25;
+    const clear = layout.buttonsRight / scale + 1.3;
+    const spots = [0, 1, 2, 3, 4].map((i) => towerX - 13.4 + i * 2.25);
+    spots.filter((x, i) => x > clear || i > 2).forEach((x, i) => {
       const y = 0.35 + i * 0.72;
       pads.push([x, y + 0.42, -2.6]);
       b.box(x, y, -2.6, 1.5, 0.42, 1.5, colors[i], 0.06);
-    }
+    });
   } else {
     pads.push([-reach + 2, 0, -1.4], [-reach + 5, 0, -1.4], [towerX - 3, 0, -1.4]);
   }
@@ -291,11 +302,20 @@ function buildLevel(layout) {
   group.add(flag);
 
   const clouds = [];
-  const spots = narrow ? [[-0.5, 6.4, -4], [0.12, 5, -4]] : [[0.42, 8.3, -5], [0.64, 10.3, -5], [0.92, 8.9, -5]];
-  spots.forEach(([fx, y, z], i) => {
+  const depth = 5;
+  const eyeZ = eyeDistance(layout);
+  const shrink = eyeZ / (eyeZ + depth * scale);
+  const from = layout.title.right / scale + 3.6 * shrink;
+  const to = Math.max(from, reach - 1.9 * shrink);
+  const low = layout.title.bottom / scale + 0.3;
+  const high = Math.max(low, layout.title.top / scale - 1.2 * shrink);
+  const rest = EYE_HEIGHT / scale;
+  const sky = (across, up) => [lerp(from, to, across) / shrink, rest + (lerp(low, high, up) - rest) / shrink, -depth];
+  const spots = narrow ? [[-0.5 * reach, 6.4, -4], [0.12 * reach, 5, -4]] : [sky(0.1, 0.1), sky(0.5, 0.95), sky(1, 0.35)];
+  spots.forEach(([x, y, z], i) => {
     const cloud = new Blocks().box(0, 0, 0, 3.4, 0.7, 1.6, "#ffffff", 0.08).box(0.5, 0.55, 0, 1.9, 0.7, 1.3, "#ffffff", 0.08).box(-1.3, 0.15, 0.2, 1.4, 0.6, 1.2, "#f4f9ff", 0.08)
       .mesh({ material: new THREE.MeshLambertMaterial({ vertexColors: true, emissive: "#8fb4d6", emissiveIntensity: 0.45 }), cast: false, receive: false });
-    cloud.position.set(fx * reach, y, z);
+    cloud.position.set(x, y, z);
     group.add(cloud);
     clouds.push({ cloud, x: cloud.position.x, speed: 0.11 + i * 0.04 });
   });

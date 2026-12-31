@@ -275,6 +275,7 @@
     import("./3d/hero.js").then(({ mountHero }) => {
       const scene = mountHero({
         host,
+        copy: $(".hero-copy"),
         ground: $("#hero-ground"),
         rooms: links.map((element, i) => ({ element, demo: roomProjects[i]?.demo, color: colorOf(roomProjects[i] || {}, i) })),
         onReady: () => $(".hero").classList.add("is-live")
